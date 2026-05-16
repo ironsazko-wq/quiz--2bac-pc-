@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Examen National 2BAC PC — 2008–2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400;1,700&family=Azeret+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0e0c09; --paper:#161410; --card:#1c1916; --card2:#232018;
+  --border:#2e2a22; --border2:#3d382e;
+  --gold:#d4a847; --gold2:#f0c060; --gold-dim:#6b5520;
+  --red:#e05252; --red-soft:rgba(224,82,82,.1);
+  --green:#52c47a; --green-soft:rgba(82,196,122,.1);
+  --blue:#5b9cf6; --blue-soft:rgba(91,156,246,.1);
+  --text:#f0ead8; --muted:#7a7260; --muted2:#9a9080;
+  --shadow:0 4px 24px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--bg); color:var(--text);
+  min-height:100vh; padding:0 0 80px;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%,rgba(212,168,71,.07) 0%,transparent 60%),
+    repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(212,168,71,.025) 40px),
+    repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(212,168,71,.015) 40px);
+}
+
+/* ── TOP BAR ── */
+.topbar{
+  background:linear-gradient(180deg,rgba(14,12,9,1) 0%,rgba(14,12,9,.95) 100%);
+  border-bottom:1px solid var(--border);
+  position:sticky; top:0; z-index:100;
+  padding:0 20px;
+  backdrop-filter:blur(12px);
+}
+.topbar-inner{
+  max-width:780px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 0; gap:12px; flex-wrap:wrap;
+}
+.brand{
+  font-family:'Azeret Mono',monospace;
+  font-size:.6rem; letter-spacing:3px; text-transform:uppercase;
+  color:var(--gold); display:flex; align-items:center; gap:8px;
+}
+.brand-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold); animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+.topbar-score{
+  display:flex; gap:14px; align-items:center;
+}
+.tscore{
+  font-family:'Azeret Mono',monospace; font-size:.68rem;
+  display:flex; align-items:center; gap:5px;
+}
+.tscore .tv{font-size:1rem;font-weight:700;line-height:1}
+.tscore.tc .tv{color:var(--green)}
+.tscore.tw .tv{color:var(--red)}
+.tscore.tp .tv{color:var(--gold2)}
+
+/* ── HERO ── */
+.hero{
+  max-width:780px; margin:0 auto;
+  padding:44px 20px 32px;
+  text-align:center;
+}
+.hero-eyebrow{
+  font-family:'Azeret Mono',monospace;
+  font-size:.58rem; letter-spacing:4px; text-transform:uppercase;
+  color:var(--gold); margin-bottom:14px;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:''; flex:1; max-width:60px; height:1px; background:var(--gold-dim);
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-style:italic; font-size:clamp(2rem,7vw,3.4rem);
+  font-weight:700; line-height:1.08; margin-bottom:10px;
+  background:linear-gradient(135deg,var(--text) 40%,var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-family:'Azeret Mono',monospace;
+  font-size:.62rem; color:var(--muted); letter-spacing:2px;
+  margin-bottom:28px;
+}
+.hero-badges{
+  display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  margin-bottom:28px;
+}
+.badge{
+  padding:4px 12px;
+  border:1px solid var(--border2); border-radius:20px;
+  font-family:'Azeret Mono',monospace;
+  font-size:.55rem; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--muted2); background:var(--card);
+}
+
+/* ── CHAPTER TABS ── */
+.chapters-wrap{
+  max-width:780px; margin:0 auto 24px; padding:0 20px;
+}
+.chapters-label{
+  font-family:'Azeret Mono',monospace;
+  font-size:.55rem; letter-spacing:3px; text-transform:uppercase;
+  color:var(--muted); margin-bottom:10px;
+}
+.chapters{display:flex;flex-wrap:wrap;gap:6px}
+.ctab{
+  padding:5px 14px;
+  border:1px solid var(--border); border-radius:3px;
+  background:transparent; color:var(--muted);
+  font-family:'Azeret Mono',monospace;
+  font-size:.56rem; letter-spacing:1px; text-transform:uppercase;
+  cursor:pointer; transition:all .18s;
+}
+.ctab:hover{border-color:var(--gold);color:var(--gold)}
+.ctab.on{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700}
+.ctab.all.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg)}
+/* ── PROGRESS ── */
+.prog-wrap{
+  max-width:780px; margin:0 auto 20px; padding:0 20px;
+  display:flex; align-items:center; gap:12px;
+}
+.prog-bar{
+  flex:1; height:3px; background:var(--border); border-radius:2px; overflow:hidden;
+}
+.prog-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  border-radius:2px; transition:width .4s ease;
+}
+.prog-txt{
+  font-family:'Azeret Mono',monospace;
+  font-size:.58rem; color:var(--muted); white-space:nowrap;
+}
+
+/* ── QUIZ CARD ── */
+.main{max-width:780px;margin:0 auto;padding:0 20px}
+
+.qcard{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  box-shadow:var(--shadow);
+  margin-bottom:12px;
+  overflow:hidden;
+  animation:cardIn .4s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(22px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.qcard-header{
+  background:var(--card2);
+  border-bottom:1px solid var(--border);
+  padding:10px 18px;
+  display:flex; justify-content:space-between; align-items:center;
+  gap:12px;
+}
+.qcard-num{
+  font-family:'Azeret Mono',monospace;
+  font-size:.56rem; letter-spacing:2px; text-transform:uppercase;
+  color:var(--muted);
+}
+.qcard-meta{
+  display:flex; gap:8px; align-items:center;
+}
+.q-cat{
+  font-family:'Azeret Mono',monospace;
+  font-size:.52rem; letter-spacing:1.5px; text-transform:uppercase;
+  padding:3px 10px; border-radius:2px;
+  background:rgba(212,168,71,.12);
+  border:1px solid rgba(212,168,71,.3);
+  color:var(--gold);
+}
+.q-year{
+  font-family:'Azeret Mono',monospace;
+  font-size:.5rem; letter-spacing:1px;
+  color:var(--muted); border:1px solid var(--border);
+  padding:2px 8px; border-radius:2px;
+}
+
+.qcard-body{padding:22px 20px 20px}
+
+.q-prompt-label{
+  font-family:'Azeret Mono',monospace;
+  font-size:.56rem; letter-spacing:3px; text-transform:uppercase;
+  color:var(--muted); margin-bottom:8px;
+}
+
+.q-formula{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:clamp(1rem,3.2vw,1.35rem);
+  line-height:1.5; color:var(--text);
+  padding:14px 18px 14px 20px;
+  background:var(--bg);
+  border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;
+  margin-bottom:20px;
+  white-space:pre-line;
+}
+
+/* Type input */
+.type-row{
+  display:flex; gap:8px; margin-bottom:14px;
+}
+.type-in{
+  flex:1; padding:10px 14px;
+  font-family:'Azeret Mono',monospace; font-size:.82rem;
+  background:var(--bg); color:var(--text);
+  border:1px solid var(--border); border-radius:4px;
+  outline:none; transition:border-color .15s;
+}
+.type-in:focus{border-color:var(--blue)}
+.type-in.ok{border-color:var(--green);background:var(--green-soft)}
+.type-in.bad{border-color:var(--red);background:var(--red-soft)}
+.type-in:disabled{opacity:.5}
+
+.check-btn{
+  padding:0 16px;
+  background:var(--gold); color:var(--bg);
+  border:none; border-radius:4px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.82rem; font-weight:700;
+  cursor:pointer; transition:all .15s; white-space:nowrap;
+}
+.check-btn:hover{background:var(--gold2)}
+.check-btn:disabled{opacity:.4;cursor:default}
+
+.or-divider{
+  text-align:center;
+  font-family:'Azeret Mono',monospace;
+  font-size:.54rem; letter-spacing:3px; text-transform:uppercase;
+  color:var(--muted); margin:10px 0;
+  position:relative;
+}
+.or-divider::before,.or-divider::after{
+  content:''; position:absolute; top:50%;
+  width:44%; height:1px; background:var(--border);
+}
+.or-divider::before{left:0} .or-divider::after{right:0}
+
+/* Options grid */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:480px){.opts{grid-template-columns:1fr}}
+
+.opt{
+  padding:12px 14px;
+  border:1px solid var(--border); border-radius:6px;
+  background:var(--card2); color:var(--text);
+  cursor:pointer;
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:clamp(.84rem,2.5vw,1.02rem); line-height:1.45;
+  transition:all .16s;
+  display:flex; align-items:flex-start; gap:10px;
+  text-align:left;
+}
+.opt-k{
+  font-family:'Azeret Mono',monospace; font-style:normal;
+  font-size:.56rem; font-weight:700; letter-spacing:1px;
+  min-width:20px;height:20px;
+  border:1px solid var(--muted);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;color:var(--muted);margin-top:2px;transition:all .16s;
+}
+.opt:hover:not(:disabled){
+  border-color:var(--blue); background:var(--blue-soft);
+  transform:translateY(-1px);
+}
+.opt:hover:not(:disabled) .opt-k{border-color:var(--blue);color:var(--blue)}
+.opt.opt-ok{border-color:var(--green)!important;background:var(--green-soft)!important;color:var(--green)!important}
+.opt.opt-ok .opt-k{border-color:var(--green);color:var(--green)}
+.opt.opt-bad{border-color:var(--red)!important;background:var(--red-soft)!important;color:var(--red)!important;animation:shake .35s}
+.opt.opt-bad .opt-k{border-color:var(--red);color:var(--red)}
+.opt.opt-dim{opacity:.25;cursor:default}
+.opt:disabled{cursor:default}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px)}40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}80%{transform:translateX(4px)}
+}
+
+/* Explanation */
+.explain{display:none;margin-top:16px;animation:cardIn .3s ease both}
+.explain.show{display:block}
+
+.explain-verdict{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px; border-radius:4px; margin-bottom:10px;
+  font-weight:700; font-size:.9rem;
+}
+.explain-verdict.ok{background:var(--green-soft);color:var(--green);border:1px solid rgba(82,196,122,.3)}
+.explain-verdict.bad{background:var(--red-soft);color:var(--red);border:1px solid rgba(224,82,82,.3)}
+
+.explain-box{
+  background:rgba(212,168,71,.06);
+  border:1px solid rgba(212,168,71,.2);
+  border-radius:6px; padding:14px 16px;
+}
+.explain-head{
+  font-family:'Azeret Mono',monospace;
+  font-size:.55rem; letter-spacing:3px; text-transform:uppercase;
+  color:var(--gold); margin-bottom:10px; display:flex; align-items:center; gap:6px;
+}
+.explain-why{
+  font-size:.88rem; line-height:1.75; color:var(--muted2);
+  white-space:pre-line; margin-bottom:10px;
+}
+.explain-formula{
+  font-family:'Azeret Mono',monospace;
+  font-size:.78rem; line-height:1.6;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:4px; padding:10px 14px;
+  color:var(--gold2); white-space:pre-line;
+}
+
+/* Next btn */
+.next-btn{
+  display:none; width:100%;
+  padding:14px;
+  background:var(--gold); color:var(--bg);
+  border:none; border-radius:6px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.95rem; font-weight:700;
+  cursor:pointer; transition:all .18s; margin-bottom:12px;
+  box-shadow:0 4px 20px rgba(212,168,71,.3);
+}
+.next-btn:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 6px 28px rgba(212,168,71,.4)}
+.next-btn.show{display:block;animation:cardIn .3s ease both}
+
+/* Done */
+.done{display:none;animation:cardIn .5s ease both}
+.done.show{display:block}
+.done-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  padding:48px 28px; text-align:center;
+  margin-bottom:14px;
+}
+.done-medal{font-size:4.5rem;line-height:1;margin-bottom:16px}
+.done-title{
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:2.4rem; font-weight:700; margin-bottom:6px;
+  color:var(--gold2);
+}
+.done-sub{
+  font-family:'Azeret Mono',monospace;
+  font-size:.66rem; color:var(--muted); letter-spacing:2px; margin-bottom:22px;
+}
+.done-bar-wrap{
+  height:6px; background:var(--border); border-radius:3px; overflow:hidden; margin-bottom:28px;
+}
+.done-bar-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--gold),var(--green));
+  border-radius:3px; transition:width .8s .2s ease;
+}
+.done-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.dbtn{
+  padding:11px 22px; border-radius:5px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.88rem; font-weight:700;
+  cursor:pointer; transition:all .16s; border:1px solid var(--border);
+}
+.dbtn:hover{transform:translateY(-2px)}
+.dbtn.primary{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.dbtn.sec{background:transparent;color:var(--text)}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      Examen National · 2BAC PC · Maroc
+    </div>
+    <div class="topbar-score">
+      <div class="tscore tc">✓ <span class="tv" id="sc">0</span></div>
+      <div class="tscore tw">✗ <span class="tv" id="sw">0</span></div>
+      <div class="tscore tp"><span class="tv" id="sp">—</span>%</div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Quiz Officiel</div>
+  <h1>Propriétés des Examens Nationaux</h1>
+  <div class="hero-sub">2008 · 2009 · 2010 · … · 2024 · 2025 — Session Normale &amp; Rattrapage</div>
+  <div class="hero-badges">
+    <span class="badge">Suites Numériques</span>
+    <span class="badge">Logarithme Népérien</span>
+    <span class="badge">Exponentielle</span>
+    <span class="badge">Complexes</span>
+    <span class="badge">Probabilités</span>
+    <span class="badge">Intégrale</span>
+    <span class="badge">Équations Diff.</span>
+    <span class="badge">Limites &amp; Continuité</span>
+    <span class="badge">Dérivation</span>
+    <span class="badge">Récurrence</span>
+  </div>
+</div>
+
+<!-- CHAPTERS -->
+<div class="chapters-wrap">
+  <div class="chapters-label">Filtrer par chapitre :</div>
+  <div class="chapters" id="chapters"></div>
+</div>
+
+<!-- PROGRESS -->
+<div class="prog-wrap">
+  <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+  <div class="prog-txt" id="progTxt">0 / 0</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- QUIZ CARD -->
+  <div class="qcard" id="qcard">
+    <div class="qcard-header">
+      <span class="qcard-num" id="qnum">Q 1 / 1</span>
+      <div class="qcard-meta">
+        <span class="q-year" id="qyear"></span>
+        <span class="q-cat" id="qcat"></span>
+      </div>
+    </div>
+    <div class="qcard-body">
+      <div class="q-prompt-label">Quelle est la bonne réponse ?</div>
+      <div class="q-formula" id="qformula"></div>
+
+      <div class="type-row">
+        <input class="type-in" id="typeIn" placeholder="Tape ta réponse (optionnel)…" autocomplete="off" spellcheck="false"/>
+        <button class="check-btn" id="checkBtn" onclick="checkTyped()">Vérifier ↵</button>
+      </div>
+      <div class="or-divider">ou</div>
+      <div class="opts" id="opts"></div>
+      <div class="explain" id="explain">
+        <div class="explain-verdict" id="verdict"></div>
+        <div class="explain-box">
+          <div class="explain-head">💡 Explication complète</div>
+          <div class="explain-why" id="why"></div>
+          <div class="explain-formula" id="formula"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="next-btn" id="nextBtn" onclick="nextQ()">Question suivante →</button>
+
+  <!-- DONE -->
+  <div class="done" id="doneScreen">
+    <div class="done-card">
+      <div class="done-medal" id="dMedal"></div>
+      <div class="done-title" id="dTitle"></div>
+      <div class="done-sub" id="dSub"></div>
+      <div class="done-bar-wrap"><div class="done-bar-fill" id="dBar"></div></div>
+      <div class="done-btns">
+        <button class="dbtn primary" onclick="restart()">🔁 Recommencer</button>
+        <button class="dbtn sec" onclick="reviewWrong()">Revoir les erreurs</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════
+//  BANQUE DE QUESTIONS — Propriétés récurrentes Examen National 2BAC PC
+//  Maroc 2008–2025 (sessions normale + rattrapage)
+//  Sources : examens officiels, corrections, cadre de référence
+// ═══════════════════════════════════════════════════════════════════════
+const BANK = [
+
+// ══════════════════════════════════════════════
+//  1. SUITES NUMÉRIQUES
+//  Présentes dans 100% des examens 2008-2025
+// ══════════════════════════════════════════════
+{cat:"Suites",years:"2008–2025 (tous)",
+ f:"Suite monotone bornée :\nToute suite croissante et majorée est…",
+ ans:"Convergente (théorème de la limite monotone)",
+ wrong:["Divergente","Constante","Périodique"],
+ why:"C'est le théorème fondamental des suites réelles : une suite croissante et majorée converge nécessairement vers une limite finie (sa borne supérieure). De même, toute suite décroissante et minorée converge. Ce théorème est utilisé dans CHAQUE examen national pour prouver la convergence.",
+ formula:"croissante + majorée ⟹ convergente\ndécroissante + minorée ⟹ convergente"},
+
+{cat:"Suites",years:"2008–2025",
+ f:"Raisonnement par récurrence :\nPour montrer que P(n) est vraie pour tout n ≥ n₀,\non vérifie…",
+ ans:"P(n₀) vraie (initialisation) ET P(n)⟹P(n+1) (hérédité)",
+ wrong:["P(0) vraie seulement","P(n)⟹P(n+1) seulement","P(n) vraie pour n=1,2,3"],
+ why:"Le principe de récurrence comporte DEUX étapes obligatoires : (1) Initialisation : vérifier que P(n₀) est vraie (souvent n₀=0 ou n₀=1). (2) Hérédité : supposer P(n) vraie (hypothèse de récurrence) et démontrer que P(n+1) est vraie. Si les deux sont vérifiées, alors P(n) est vraie pour tout n ≥ n₀. Dans les examens nationaux, les questions 'montrer par récurrence' représentent 30% des exercices suites.",
+ formula:"Récurrence : initialisation + hérédité\n⟹ P(n) vraie pour tout n ≥ n₀"},
+
+{cat:"Suites",years:"2009,2011,2013,2015,2017,2019,2021,2023,2025",
+ f:"Suite définie par uₙ₊₁ = f(uₙ).\nPour montrer que la suite est bornée (ex: a ≤ uₙ ≤ b),\non utilise…",
+ ans:"Récurrence : vérifier que a ≤ u₀ ≤ b puis f([a,b]) ⊆ [a,b]",
+ wrong:["Le théorème des valeurs intermédiaires directement","La dérivée seule","La limite seule"],
+ why:"Pour une suite récurrente, on prouve la bornitude par récurrence. Étape 1 : vérifier l'initialisation (a ≤ u₀ ≤ b). Étape 2 : supposer a ≤ uₙ ≤ b et montrer que a ≤ uₙ₊₁ = f(uₙ) ≤ b. Pour cela, on étudie les variations de f sur [a,b] pour prouver que f([a,b]) ⊆ [a,b]. C'est la méthode standard dans les examens.",
+ formula:"a ≤ uₙ ≤ b par récurrence\n⟺ a ≤ u₀ ≤ b  ET  f([a,b]) ⊆ [a,b]"},
+
+{cat:"Suites",years:"2008–2025",
+ f:"Pour montrer qu'une suite (uₙ) est décroissante,\non peut montrer que…",
+ ans:"uₙ₊₁ − uₙ ≤ 0  OU  uₙ₊₁/uₙ ≤ 1 (si uₙ > 0)  OU  f est décroissante",
+ wrong:["uₙ₊₁ + uₙ ≤ 0","uₙ tend vers 0","uₙ est majorée"],
+ why:"Trois méthodes classiques pour prouver la décroissance : \n① uₙ₊₁ − uₙ ≤ 0 (méthode directe, la plus courante dans les examens)\n② uₙ₊₁/uₙ ≤ 1 avec uₙ > 0 (pour les suites géométriques ou à termes positifs)\n③ Si uₙ₊₁ = f(uₙ) et f est décroissante sur l'intervalle contenant les termes, alors la suite alterne sans être monotone. Si f est croissante et uₙ₊₁ ≤ uₙ, la suite est décroissante.",
+ formula:"Décroissance : uₙ₊₁ − uₙ ≤ 0\nou : uₙ₊₁/uₙ ≤ 1 (si uₙ > 0)"},
+
+{cat:"Suites",years:"2010,2012,2014,2016,2018,2020,2022,2024",
+ f:"Suite (uₙ) convergente de limite ℓ.\nSi uₙ₊₁ = f(uₙ) avec f continue, alors ℓ vérifie…",
+ ans:"ℓ = f(ℓ)  (ℓ est un point fixe de f)",
+ wrong:["ℓ = f'(ℓ)","f(ℓ) = 0","ℓ = 0"],
+ why:"Si uₙ → ℓ et uₙ₊₁ = f(uₙ), alors par continuité de f : lim uₙ₊₁ = f(lim uₙ), soit ℓ = f(ℓ). Donc ℓ est un point fixe de f. Dans les examens, on demande souvent de 'trouver la limite' en résolvant f(x) = x, puis de vérifier que c'est le bon point fixe (souvent deux solutions, il faut choisir la bonne grâce à la bornitude).",
+ formula:"uₙ → ℓ  et  uₙ₊₁=f(uₙ)  ⟹  ℓ = f(ℓ)\n(ℓ est point fixe de f)"},
+
+{cat:"Suites",years:"2008–2025",
+ f:"Suites arithmétiques et géométriques.\nSi (uₙ) est arithmétique de raison r, alors uₙ = ?",
+ ans:"uₙ = u₀ + n·r",
+ wrong:["uₙ = u₀·rⁿ","uₙ = n·u₀ + r","uₙ = u₀ + r^n"],
+ why:"Suite arithmétique : on ajoute la raison r à chaque étape. De u₀ à uₙ, on a fait n additions de r, donc uₙ = u₀ + n·r. La somme des n premiers termes est Sₙ = n(u₀+uₙ₋₁)/2 = n·u₀ + n(n-1)r/2. Ces formules apparaissent constamment dans les exercices de suites des examens PC.",
+ formula:"Suite arithmétique : uₙ = u₀ + nr\nSomme : Σuₖ = n·u₀ + n(n-1)r/2"},
+ // ══════════════════════════════════════════════
+//  2. LOGARITHME NÉPÉRIEN
+//  Présent dans 100% des examens 2008-2025 (exercice + problème)
+// ══════════════════════════════════════════════
+{cat:"Logarithme",years:"2008–2025",
+ f:"Propriétés algébriques de ln :\nln(a·b) = ?",
+ ans:"ln(a) + ln(b)  (pour a,b > 0)",
+ wrong:["ln(a)·ln(b)","ln(a+b)","ln(a)−ln(b)"],
+ why:"La propriété fondamentale du logarithme transforme un produit en somme. C'est la raison historique pour laquelle le logarithme a été inventé (simplifier les calculs). Dans les examens nationaux PC, cette propriété est utilisée pour simplifier f(x) = ln(expression) avant d'en étudier les variations, calculer f'(x), ou résoudre des équations.",
+ formula:"ln(ab) = ln a + ln b  (a,b > 0)\nln(a/b) = ln a − ln b\nln(aⁿ) = n·ln a"},
+
+{cat:"Logarithme",years:"2008–2025",
+ f:"Dérivée de  ln(u(x))  où u > 0 :",
+ ans:"u'(x) / u(x)",
+ wrong:["1/u(x)","u'(x)·ln u(x)","1/u'(x)"],
+ why:"Par la règle de composition : [ln(u)]' = (1/u)·u' = u'/u. C'est la dérivée la plus utilisée dans les problèmes d'étude de fonctions des examens nationaux PC. Exemple typique : f(x) = x·ln(x) → f'(x) = ln(x) + x·(1/x) = ln(x) + 1. Ou : f(x) = ln(x²+1) → f'(x) = 2x/(x²+1).",
+ formula:"[ln u(x)]' = u'(x)/u(x)\nEx : [ln(x²+1)]' = 2x/(x²+1)"},
+
+{cat:"Logarithme",years:"2008–2025",
+ f:"Croissances comparées (très fréquent au national) :\nlim  xⁿ·ln(x)\nx→0⁺  (n > 0) = ?",
+ ans:"0  (le polynôme écrase le log en 0)",
+ wrong:["−∞","+∞","1"],
+ why:"Bien que ln(x) → −∞ quand x→0⁺, la puissance xⁿ → 0 plus vite, donc le produit xⁿ·ln(x) → 0. Substitution t=1/x : xⁿ·ln(x) = (−ln t)/tⁿ → 0 car t^n >> ln t. Dans les examens, cette limite permet de déterminer la continuité/le prolongement de f(x)=x·ln(x) en 0 (exercice classique 2bac PC).",
+ formula:"lim xⁿ·ln x = 0  (x→0⁺, n>0)\nlim ln(x)/xⁿ = 0  (x→+∞, n>0)"},
+
+{cat:"Logarithme",years:"2008,2010,2012,2015,2017,2019,2022,2024",
+ f:"Signe de ln(x) :\nln(x) > 0 ⟺ ?  et  ln(x) < 0 ⟺ ?",
+ ans:"ln(x) > 0 ⟺ x > 1  ;  ln(x) < 0 ⟺ 0 < x < 1",
+ wrong:["ln(x) > 0 ⟺ x > 0","ln(x) < 0 ⟺ x < 0","ln(x) > 0 ⟺ x > e"],
+ why:"ln est une fonction croissante avec ln(1) = 0. Donc : ln(x) > 0 quand x > 1 (à droite de 1), ln(x) = 0 quand x = 1, ln(x) < 0 quand 0 < x < 1. Ces inégalités sont utilisées dans les tableaux de signes des examens nationaux pour étudier f'(x) quand f'(x) contient un terme en ln(x).",
+ formula:"ln(1) = 0 ; ln(e) = 1\nln x > 0 ⟺ x > 1\nln x < 0 ⟺ 0 < x < 1"},
+
+{cat:"Logarithme",years:"2009,2011,2013,2016,2018,2020,2023,2025",
+ f:"Limite fondamentale :\nlim  ln(1+x)/x\nx→0 = ?",
+ ans:"1  (dérivée de ln en x=1)",
+ wrong:["0","e","+∞"],
+ why:"C'est la définition de la dérivée de ln(x) en x=1 : [ln(1+h)−ln(1)]/h = ln(1+h)/h → (ln)'(1) = 1/1 = 1. Utilisée dans les examens pour calculer des limites de formes indéterminées 0/0 impliquant des logarithmes. Équivalent : ln(1+x) ~ x quand x→0.",
+ formula:"lim ln(1+x)/x = 1  (x→0)\n⟺  ln(1+x) ~ x  près de 0\n[ln x]'|_{x=1} = 1"},
+
+{cat:"Logarithme",years:"2008–2025",
+ f:"Équation ln(f(x)) = ln(g(x)) :\nSolution ?",
+ ans:"f(x) = g(x)  avec  f(x) > 0 et g(x) > 0",
+ wrong:["f(x) = g(x) sans condition","eᶠ⁽ˣ⁾ = eᵍ⁽ˣ⁾","f(x)·g(x) = 0"],
+ why:"Le logarithme est une bijection de ]0,+∞[ vers ℝ, donc injectif : ln(a) = ln(b) ⟺ a = b. MAIS il faut impérativement vérifier que les arguments sont strictement positifs pour que les logarithmes soient définis. Dans les examens nationaux, omettre les conditions de positivité fait perdre des points.",
+ formula:"ln(f(x)) = ln(g(x)) ⟺ f(x) = g(x)\navec f(x) > 0 et g(x) > 0 (domaine de définition)"},
+
+{cat:"Logarithme",years:"2008–2025",
+ f:"Asymptote de f(x) = ln(x) :\nEn x→0⁺ et en x→+∞ ?",
+ ans:"Asymptote verticale x=0 (ln x→−∞) ; pas d'asymptote horizontale (ln x→+∞)",
+ wrong:["Asymptote y=0 en x→+∞","Asymptote verticale x=1","Asymptote oblique y=x"],
+ why:"ln(x)→−∞ quand x→0⁺ : la droite x=0 (axe des ordonnées) est asymptote verticale. En +∞ : ln(x)→+∞ mais très lentement ; il n'y a pas d'asymptote horizontale. Dans les problèmes d'étude de fonctions des examens nationaux PC, on demande souvent d'étudier le comportement de f en 0⁺ et en +∞, ce qui implique ces limites.",
+ formula:"lim ln x = −∞ (x→0⁺) → AV: x=0\nlim ln x = +∞ (x→+∞) → pas d'AH"},
+
+// ══════════════════════════════════════════════
+//  3. FONCTION EXPONENTIELLE
+//  Présente dans 100% des examens
+// ══════════════════════════════════════════════
+{cat:"Exponentielle",years:"2008–2025",
+ f:"Dérivée de  e^(u(x)) :",
+ ans:"u'(x) · e^(u(x))",
+ wrong:["e^(u(x))","u(x) · e^(u(x))","e^(u'(x))"],
+ why:"Règle de composition (chaîne) : la dérivée de eᵘ est eᵘ·u'. La clé est de ne pas oublier u'(x) ! La fonction exponentielle a la particularité d'être égale à sa propre dérivée ([eˣ]' = eˣ), donc la dérivée de e^(u(x)) est simplement e^(u(x)) multiplié par la dérivée de u. Exemples : [e^(2x)]' = 2e^(2x) ; [e^(x²)]' = 2x·e^(x²).",
+ formula:"[e^(u(x))]' = u'(x)·e^(u(x))\nEx : [e^(2x+1)]' = 2e^(2x+1)"},
+
+{cat:"Exponentielle",years:"2008–2025",
+ f:"Croissances comparées (ESSENTIEL au national) :\nlim  xⁿ·e^(−x)\nx→+∞  (n ≥ 0) = ?",
+ ans:"0  (l'exponentielle domine tout polynôme)",
+ wrong:["+∞","n!","1"],
+ why:"L'exponentielle croît infiniment plus vite que n'importe quelle puissance polynomiale. xⁿ·e^(−x) = xⁿ/eˣ → 0 car eˣ >> xⁿ. Dans les examens nationaux PC, cette limite est utilisée : (1) Pour étudier le comportement de f(x) en +∞ quand f contient eˣ ou e^(−x), (2) Pour trouver des asymptotes obliques/horizontales, (3) Dans les tableaux de variations.",
+ formula:"xⁿ·e^(−x) → 0  (x→+∞, n quelconque)\neˣ/xⁿ → +∞  (x→+∞)\nln x ≪ xⁿ ≪ eˣ"},
+
+{cat:"Exponentielle",years:"2008–2025",
+ f:"Limite fondamentale :\nlim  (eˣ−1)/x\nx→0 = ?",
+ ans:"1  (dérivée de eˣ en x=0)",
+ wrong:["0","e","+∞"],
+ why:"C'est la dérivée de eˣ évaluée en x=0 : [eˣ]'|₀ = e⁰ = 1. Près de 0 : eˣ ≈ 1+x, donc (eˣ−1)/x ≈ 1. Utilisé dans les examens nationaux pour lever des formes indéterminées 0/0. Généralisation : (e^(ax)−1)/(ax) → 1, donc (e^(ax)−1)/x → a.",
+ formula:"(eˣ−1)/x → 1  (x→0)\neˣ ~ 1+x  (x→0)\n(e^(ax)−1)/x → a"},
+
+{cat:"Exponentielle",years:"2009,2011,2014,2016,2018,2020,2022,2024",
+ f:"Signe de e^(u(x)) :",
+ ans:"Toujours strictement positif (> 0), pour tout x",
+ wrong:["Dépend du signe de u(x)","Peut être nul","Positif si u(x) > 0 seulement"],
+ why:"L'exponentielle est TOUJOURS strictement positive : e^t > 0 pour tout t réel. Cette propriété est fondamentale pour simplifier les tableaux de signes : si f'(x) = u(x)·e^(v(x)), alors le signe de f'(x) est uniquement déterminé par le signe de u(x), car e^(v(x)) > 0 toujours. C'est utilisé dans chaque problème d'étude de fonctions.",
+ formula:"∀t ∈ ℝ : eᵗ > 0\nConséquence : signe(u·eᵛ) = signe(u)"},
+
+{cat:"Exponentielle",years:"2008–2025",
+ f:"Équation  eᶠ⁽ˣ⁾ = eᵍ⁽ˣ⁾ :",
+ ans:"f(x) = g(x)  (l'exponentielle est injective)",
+ wrong:["f(x)·g(x) = 0","ln(f(x)) = g(x)","Toujours vraie"],
+ why:"L'exponentielle est une bijection de ℝ vers ]0,+∞[, donc strictement injective : eᵃ = eᵇ ⟺ a = b. Contrairement au logarithme, il n'y a pas de conditions supplémentaires de domaine. Dans les examens : résoudre e^(2x−1) = e^(x+3) ⟺ 2x−1 = x+3 ⟺ x = 4.",
+ formula:"eᶠ⁽ˣ⁾ = eᵍ⁽ˣ⁾ ⟺ f(x) = g(x)\n(injectivité de exp, sans condition de domaine)"},
+
+// ══════════════════════════════════════════════
+//  4. LIMITES ET CONTINUITÉ
+//  Présentes dans tous les examens
+// ══════════════════════════════════════════════
+{cat:"Limites",years:"2008–2025",
+ f:"Théorème des gendarmes (squeeze theorem) :\nSi g(x) ≤ f(x) ≤ h(x) et lim g(x) = lim h(x) = ℓ, alors…",
+ ans:"lim f(x) = ℓ",
+ wrong:["f(x) = g(x)","f est monotone","lim f(x) n'existe pas forcément"],
+ why:"Le théorème des gendarmes (ou des carabiniers) est l'un des outils les plus utilisés dans les examens nationaux marocains. Si f est 'coincée' entre deux fonctions qui ont la même limite ℓ, alors f a aussi la limite ℓ. Exemple classique : −1/n ≤ sin(n)/n ≤ 1/n, et comme ±1/n → 0, alors sin(n)/n → 0.",
+ formula:"g≤f≤h et lim g=lim h=ℓ  ⟹  lim f=ℓ\n(théorème des gendarmes / squeeze theorem)"},
+
+{cat:"Limites",years:"2008–2025",
+ f:"Forme indéterminée ∞/∞ pour un rapport de polynômes P(x)/Q(x) en x→+∞ :\nla limite est déterminée par…",
+ ans:"Les termes de plus haut degré : lim = coeff_dominant(P) / coeff_dominant(Q) · x^(deg P−deg Q)",
+ wrong:["Les termes constants","La somme de tous les termes","La dérivée de P sur Q"],
+ why:"Pour trouver la limite d'un rapport de polynômes en ±∞, on factorise par la plus haute puissance de x au numérateur et au dénominateur, et les autres termes → 0. Résultat : (aₙxⁿ+…)/(bₘxᵐ+…) → aₙ/bₘ si n=m, → 0 si n<m, → ±∞ si n>m. Méthode universelle pour lever les formes ∞/∞ polynomiales.",
+ formula:"P(x)/Q(x) → aₙ/bₘ  si deg P = deg Q\n→ 0  si deg P < deg Q\n→ ±∞  si deg P > deg Q"},
+
+{cat:"Limites",years:"2008–2025",
+ f:"Théorème des valeurs intermédiaires (TVI) :\nSi f est continue sur [a,b] et f(a)·f(b) < 0, alors…",
+ ans:"Il existe au moins un c ∈ ]a,b[ tel que f(c) = 0",
+ wrong:["f est monotone sur [a,b]","f(a) = f(b)","c = (a+b)/2"],
+ why:"Le TVI est fondamental dans les examens nationaux. Si f est continue sur [a,b] et change de signe (f(a)·f(b) < 0), alors f s'annule au moins une fois sur ]a,b[. Si de plus f est STRICTEMENT monotone, il y a exactement un zéro. Utilisé pour montrer l'existence de solutions à des équations f(x)=0 ou f(x)=k.",
+ formula:"f continue sur [a,b], f(a)·f(b)<0\n⟹ ∃c ∈ ]a,b[ : f(c)=0\n(si f stricte monotone : c unique)"},
+
+{cat:"Limites",years:"2008–2025",
+ f:"Asymptote oblique y = ax+b à la courbe de f :\nConditions ?",
+ ans:"a = lim f(x)/x  et  b = lim(f(x)−ax), quand x→±∞",
+ wrong:["a = f'(x) en +∞","b = f(0)","a = lim f(x) et b = lim f'(x)"],
+ why:"Pour qu'une droite y=ax+b soit asymptote oblique : (1) On calcule a = lim f(x)/x (si cette limite est finie et non nulle). (2) On calcule b = lim(f(x)−ax) (si cette limite est finie). Si a=0, l'asymptote est horizontale. La distance f(x)−(ax+b) → 0 signifie que la courbe 'colle' à la droite. Dans les examens nationaux PC, les asymptotes obliques apparaissent très fréquemment dans les problèmes d'étude de fonctions.",
+ formula:"AO y=ax+b : a=lim f(x)/x, b=lim(f(x)−ax)\nAH y=b : lim f(x)=b (finie)\nAV x=a : lim f(x)=±∞"},
+
+// ══════════════════════════════════════════════
+//  5. DÉRIVATION
+//  Présente dans 100% des problèmes d'étude de fonctions
+// ══════════════════════════════════════════════
+{cat:"Dérivation",years:"2008–2025",
+ f:"Règle du quotient : [u/v]' = ?",
+ ans:"(u'v − uv') / v²",
+ wrong:["(u'v + uv') / v²","u'/v'","(u'v − uv) / v²"],
+ why:"La règle du quotient : (u/v)' = (u'v − uv')/v². Le numérateur : dérivée du haut × bas − haut × dérivée du bas. Le dénominateur : bas au carré. Attention au signe MOINS (pas plus). Vérification : pour (1/v), u=1, u'=0 → (0·v − 1·v')/v² = −v'/v². Dans les examens nationaux PC, cette règle est utilisée dans presque tous les problèmes d'étude de fonctions rationnelles ou avec des fractions.",
+ formula:"[u/v]' = (u'v − uv')/v²  (v≠0)\nMémo : haut'·bas − haut·bas' / bas²"},
+
+{cat:"Dérivation",years:"2008–2025",
+ f:"Lien dérivée – variations :\nSi f'(x) > 0 sur ]a,b[, alors f est…",
+ ans:"Strictement croissante sur ]a,b[",
+ wrong:["Strictement décroissante","Constante","Convexe"],
+ why:"Le signe de la dérivée détermine le sens de variation : f'>0 ⟹ f croissante, f'<0 ⟹ f décroissante, f'=0 ⟹ f constante (ou extremum local si f' change de signe). C'est la base de TOUT tableau de variations dans les examens nationaux. En 2BAC PC, les problèmes demandent systématiquement de dresser un tableau de variations après avoir calculé f'(x).",
+ formula:"f' > 0 sur I ⟹ f croissante sur I\nf' < 0 sur I ⟹ f décroissante sur I\nf'(c)=0 et changement de signe ⟹ extremum"},
+
+{cat:"Dérivation",years:"2008–2025",
+ f:"Equation de la tangente à (Cₓ) en un point A(a, f(a)) :",
+ ans:"y = f'(a)(x − a) + f(a)",
+ wrong:["y = f(a)·x + f'(a)","y = f'(a)·x + a","y = f(x−a) + f'(a)"],
+ why:"La tangente en A(a, f(a)) est la droite passant par A avec le coefficient directeur f'(a). Équation : y − f(a) = f'(a)·(x − a), soit y = f'(a)·x − a·f'(a) + f(a). Dans les examens nationaux PC, on demande souvent : (1) l'équation d'une tangente en un point donné, (2) si une droite est tangente à la courbe, (3) les tangentes horizontales (f'(a)=0).",
+ formula:"Tangente en (a, f(a)) : y = f'(a)(x−a)+f(a)\nTangente horizontale : f'(a) = 0"},
+
+{cat:"Dérivation",years:"2008,2010,2012,2015,2017,2020,2022,2024",
+ f:"Convexité d'une fonction :\nf est convexe sur I si et seulement si…",
+ ans:"f''(x) ≥ 0 sur I  (la courbe est au-dessus de ses tangentes)",
+ wrong:["f'(x) ≥ 0 sur I","f(x) ≥ 0 sur I","f''(x) ≤ 0 sur I"],
+ why:"La dérivée seconde détermine la convexité : f''>0 ⟹ f convexe (souriant 😊, courbe au-dessus des tangentes) ; f''<0 ⟹ f concave (triste 🙁, courbe en-dessous des tangentes). Un point d'inflexion est un point où f'' change de signe (et donc f' a un extremum). Dans les examens nationaux PC 2BAC, les points d'inflexion sont demandés dans les problèmes d'étude de fonctions.",
+ formula:"f convexe ⟺ f'' ≥ 0  (courbe ↗ de pente)\nf concave ⟺ f'' ≤ 0\nInflexion : f'' change de signe"},
+
+// ══════════════════════════════════════════════
+//  6. CALCUL INTÉGRAL
+//  Présent dans tous les examens depuis 2008
+// ══════════════════════════════════════════════
+{cat:"Intégrale",years:"2008–2025",
+ f:"Primitive de  u'(x)/u(x)  (forme logarithmique) :",
+ ans:"ln|u(x)| + C",
+ wrong:["u(x) + C","u'(x)·ln u(x) + C","1/u²(x) + C"],
+ why:"Quand on reconnaît au numérateur la dérivée du dénominateur, la primitive est ln|dénominateur|. C'est l'intégrale logarithmique fondamentale, utilisée dans tous les examens nationaux PC. Exemples : ∫(2x)/(x²+1)dx = ln(x²+1)+C ; ∫(cos x)/(sin x)dx = ln|sin x|+C. La valeur absolue est nécessaire si u peut être négatif.",
+ formula:"∫u'(x)/u(x)dx = ln|u(x)| + C\nEx : ∫2x/(x²+1)dx = ln(x²+1)+C"},
+
+{cat:"Intégrale",years:"2008–2025",
+ f:"Primitive de  u'(x)·e^(u(x)) :",
+ ans:"e^(u(x)) + C",
+ wrong:["u(x)·e^(u(x)) + C","e^(u(x))/u'(x) + C","u'(x)·e^(u(x)) + C"],
+ why:"Quand on reconnaît u'(x) devant e^(u(x)), la primitive est directement e^(u(x)). Vérification : [e^u(x)]' = u'(x)·e^(u(x)) ✓. Dans les examens nationaux PC, cette forme apparaît souvent dans les intégrales à calculer pour trouver des aires ou résoudre des équations différentielles.",
+ formula:"∫u'(x)·e^(u(x))dx = e^(u(x)) + C\nEx : ∫2x·e^(x²)dx = e^(x²)+C"},
+
+{cat:"Intégrale",years:"2008–2025",
+ f:"Intégrale par parties : ∫u·v' dx = ?",
+ ans:"[u·v] − ∫u'·v dx",
+ wrong:["∫u'·v dx + [u·v]","u'·v − ∫u·v' dx","[u·v] + ∫u'·v dx"],
+ why:"Intégration par parties (IPP) : ∫u·v'dx = [uv] − ∫u'·v dx. C'est l'inverse de la règle du produit (uv)' = u'v+uv'. Le choix de u et v' est crucial : u doit se simplifier par dérivation (choisir polynôme ou ln), v' doit s'intégrer facilement (choisir exp, cos, sin). Très fréquente dans les examens nationaux PC pour intégrer x·ln(x), x·eˣ, etc.",
+ formula:"∫u·v'dx = [uv] − ∫u'·v dx\nEx : ∫x·eˣdx = [x·eˣ] − ∫1·eˣdx = (x−1)eˣ+C"},
+
+{cat:"Intégrale",years:"2008–2025",
+ f:"Aire sous la courbe de f entre a et b (f ≥ 0) :",
+ ans:"A = ∫ₐᵇ f(x) dx  (en unités d'aire)",
+ wrong:["A = f(b) − f(a)","A = f'(b) − f'(a)","A = (b−a)·f((a+b)/2)"],
+ why:"L'aire sous la courbe entre a et b est donnée par l'intégrale définie ∫ₐᵇ f(x)dx (si f ≥ 0 sur [a,b]). Si f peut être négative, l'aire est ∫ₐᵇ |f(x)|dx. Pour l'aire entre deux courbes f et g : ∫ₐᵇ |f(x)−g(x)|dx. Dans les examens nationaux PC, le calcul d'aire est quasi-systématique dans les problèmes d'étude de fonctions.",
+ formula:"Aire = ∫ₐᵇ f(x)dx  (f≥0)\nAire entre f,g = ∫ₐᵇ|f(x)−g(x)|dx"},
+
+{cat:"Intégrale",years:"2008–2025",
+ f:"Primitive de  xⁿ  (n ≠ −1) :",
+ ans:"xⁿ⁺¹/(n+1) + C",
+ wrong:["n·xⁿ⁻¹+C","xⁿ/n+C","xⁿ⁺¹+C"],
+ why:"Règle de puissance inverse : on augmente l'exposant de 1 et on divise par le nouvel exposant. Exception : n=−1, car 1/x a pour primitive ln|x|. Exemples : ∫x²dx = x³/3+C ; ∫√x dx = x^(3/2)/(3/2)+C = (2/3)x^(3/2)+C. Cette règle est la base du calcul intégral dans les examens.",
+ formula:"∫xⁿdx = xⁿ⁺¹/(n+1)+C  (n≠−1)\n∫(1/x)dx = ln|x|+C"},
+
+// ══════════════════════════════════════════════
+//  7. ÉQUATIONS DIFFÉRENTIELLES
+//  Présentes dans tous les examens 2BAC PC
+// ══════════════════════════════════════════════
+{cat:"Éq. Diff.",years:"2008–2025",
+ f:"Équation différentielle y' = ay (a ∈ ℝ) :\nSolution générale ?",
+ ans:"y = k·eᵃˣ,  k ∈ ℝ  (constante déterminée par condition initiale)",
+ wrong:["y = ax+k","y = eᵃ·k","y = k·aˣ"],
+ why:"L'équation y' = ay est l'équation différentielle du premier ordre homogène la plus simple. Sa solution est une exponentielle : vérification (k·eᵃˣ)' = ka·eᵃˣ = a·(k·eᵃˣ) ✓. La constante k est déterminée par une condition initiale y(x₀) = y₀. Dans les examens nationaux PC, cette équation apparaît surtout dans le contexte de la physique (radioactivité, refroidissement Newton, croissance bactérienne).",
+ formula:"y' = ay  ⟹  y = keᵃˣ  (k∈ℝ)\nCondition y(0)=y₀  ⟹  k=y₀"},
+
+{cat:"Éq. Diff.",years:"2008–2025",
+ f:"Équation différentielle y' = ay + b (a ≠ 0) :\nSolution générale ?",
+ ans:"y = keᵃˣ − b/a  (solution homogène + solution particulière constante)",
+ wrong:["y = keᵃˣ + b","y = eᵃˣ + bx","y = k·eᵇˣ"],
+ why:"Solution = solution homogène de y'=ay (qui est keᵃˣ) + solution particulière de y'=ay+b. Pour trouver la solution particulière constante yₚ : poser y'=0 → 0=ayₚ+b → yₚ = −b/a. La solution générale est y = keᵃˣ − b/a. Dans les examens nationaux PC, c'est l'équation différentielle la plus fréquente, souvent liée à des modèles de physique/chimie (refroidissement, mélange de solutions).",
+ formula:"y' = ay+b  ⟹  y = keᵃˣ − b/a\nyₚ = −b/a (poser y'=0)\nCond. init. y(0)=y₀ : k = y₀+b/a"},
+
+{cat:"Éq. Diff.",years:"2011,2013,2016,2018,2020,2022,2024",
+ f:"Pour résoudre une équation différentielle avec condition initiale y(x₀)=y₀,\non détermine la constante k en…",
+ ans:"Substituant x=x₀ et y=y₀ dans la solution générale, puis résoudre en k",
+ wrong:["Dérivant la solution","Posant y'=0","Calculant l'intégrale en x₀"],
+ why:"Une fois la solution générale trouvée (ex: y = keᵃˣ + yₚ), la condition initiale y(x₀)=y₀ permet de trouver k : y₀ = keᵃˣ⁰ + yₚ → k = (y₀−yₚ)/eᵃˣ⁰. Dans les examens nationaux, x₀=0 est le cas le plus fréquent, ce qui simplifie à k = y₀−yₚ. La solution particulière est alors unique et correspond au contexte physique du problème.",
+ formula:"y=keᵃˣ+yₚ avec y(x₀)=y₀\n⟹ k = (y₀−yₚ)/eᵃˣ⁰\nSi x₀=0 : k = y₀−yₚ"},
+
+// ══════════════════════════════════════════════
+//  8. NOMBRES COMPLEXES
+//  Présents dans tous les examens 2BAC PC
+// ══════════════════════════════════════════════
+{cat:"Complexes",years:"2008–2025",
+ f:"Module d'un nombre complexe z = a + bi :\n|z| = ?",
+ ans:"√(a²+b²)",
+ wrong:["a+b","a²+b²","√(a+b)"],
+ why:"|z| est la distance du point d'affixe z à l'origine dans le plan complexe. Par le théorème de Pythagore : |z|² = a²+b², donc |z| = √(a²+b²). Propriétés importantes pour les examens : |z₁·z₂| = |z₁|·|z₂| ; |z₁/z₂| = |z₁|/|z₂| ; |z̄| = |z| ; z·z̄ = |z|².",
+ formula:"|z| = √(a²+b²)  pour z=a+bi\n|z₁·z₂| = |z₁|·|z₂|\nz·z̄ = |z|²"},
+
+{cat:"Complexes",years:"2008–2025",
+ f:"Forme trigonométrique de z = a+bi :\nz = ?",
+ ans:"z = r(cosθ + i·sinθ) = r·eⁱᶿ\navec r=|z| et θ=arg(z)",
+ wrong:["z = r·cosθ + sinθ","z = r·(θ + i)","z = a·eⁱᵇ"],
+ why:"Tout complexe non nul s'écrit z = r·eⁱᶿ = r(cosθ+i sinθ) où r=|z|>0 est le module et θ=arg(z) est l'argument. La formule d'Euler eⁱᶿ = cosθ+i sinθ est fondamentale. Dans les examens nationaux, on demande de passer de la forme algébrique à la forme trigonométrique, d'utiliser arg pour identifier des angles (cos et sin de π/12, π/8, etc.).",
+ formula:"z = r·eⁱᶿ = r(cosθ+i sinθ)\nr = |z| = √(a²+b²)\nθ = arg(z) : cosθ = a/r, sinθ = b/r"},
+
+{cat:"Complexes",years:"2008–2025",
+ f:"Argument du produit z₁·z₂ :\narg(z₁·z₂) = ?",
+ ans:"arg(z₁) + arg(z₂)  (modulo 2π)",
+ wrong:["arg(z₁)·arg(z₂)","arg(z₁)−arg(z₂)","|arg(z₁)+arg(z₂)|"],
+ why:"En forme exponentielle : z₁=r₁eⁱᶿ¹ et z₂=r₂eⁱᶿ², donc z₁·z₂=r₁r₂·eⁱ⁽ᶿ¹⁺ᶿ²⁾. Les modules se multiplient et les arguments s'additionnent. Conséquence : arg(z̄) = −arg(z) ; arg(1/z) = −arg(z) ; arg(z/z') = arg(z)−arg(z'). Très utilisé dans les examens pour calculer des cos et sin d'angles spéciaux.",
+ formula:"arg(z₁·z₂) = arg(z₁)+arg(z₂) [mod 2π]\n|z₁·z₂| = |z₁|·|z₂|\narg(z₁/z₂) = arg(z₁)−arg(z₂)"},
+
+{cat:"Complexes",years:"2008–2025",
+ f:"Dans le plan complexe, la condition\n|(z−zA)/(z−zB)| = 1 représente…",
+ ans:"La médiatrice du segment [AB]",
+ wrong:["Un cercle de centre A","La droite (AB)","Le cercle de diamètre AB"],
+ why:"|z−zA| = |z−zB| signifie que M est équidistant de A et B, soit M appartient à la médiatrice de [AB]. De même : |z−zA| = r décrit un cercle de centre A et rayon r ; arg((z−zA)/(z−zB)) = θ constant décrit un arc de cercle passant par A et B. Ces représentations géométriques dans le plan complexe sont fréquentes dans les examens nationaux PC.",
+ formula:"|z−zA| = |z−zB| ⟺ médiatrice de [AB]\n|z−zA| = r ⟺ cercle(A, r)\narg(z−zA) = θ ⟺ demi-droite"},
+
+{cat:"Complexes",years:"2009,2011,2013,2015,2017,2019,2021,2023,2025",
+ f:"Rotation de centre Ω (affixe ω), angle θ :\nimage M' de M vérifie…",
+ ans:"z' − ω = eⁱᶿ(z − ω)",
+ wrong:["z' = eⁱᶿ·z","z'−z = eⁱᶿ·ω","z' = eⁱᶿ·z + ω"],
+ why:"Pour appliquer une rotation de centre Ω et d'angle θ : on translate pour centrer en Ω (z−ω), on multiplie par eⁱᶿ (rotation d'angle θ autour de l'origine), puis on retranslate. La multiplication par eⁱᶿ dans le plan complexe est LA rotation. Fréquemment demandée dans les exercices de complexes des examens nationaux PC.",
+ formula:"Rotation(Ω,θ) : z'−ω = eⁱᶿ(z−ω)\nEx : rot(O,π/2) : z' = i·z\nrot(O,π) : z' = −z"},
+
+{cat:"Complexes",years:"2008–2025",
+ f:"Pour montrer que A, B, C sont colinéaires,\non montre que le rapport (zC−zA)/(zB−zA) est…",
+ ans:"Réel (argument nul ou π)",
+ wrong:["Imaginaire pur","De module 1","Nul"],
+ why:"Trois points A, B, C sont alignés (colinéaires) si et seulement si les vecteurs AB⃗ et AC⃗ sont colinéaires, ce qui est équivalent à dire que le rapport complexe (zC−zA)/(zB−zA) est un réel. Si ce rapport est positif, C est du même côté que B par rapport à A ; s'il est négatif, C est du côté opposé. Méthode systématique dans les examens nationaux.",
+ formula:"A,B,C alignés ⟺ (zC−zA)/(zB−zA) ∈ ℝ\n⟺ Im[(zC−zA)/(zB−zA)] = 0"},
+
+// ══════════════════════════════════════════════
+//  9. PROBABILITÉS ET DÉNOMBREMENT
+//  Présents dans tous les examens depuis 2008
+// ══════════════════════════════════════════════
+{cat:"Probabilités",years:"2008–2025",
+ f:"Loi binomiale X~B(n,p) :\nP(X = k) = ?",
+ ans:"Cₙᵏ · pᵏ · (1−p)ⁿ⁻ᵏ",
+ wrong:["n!·pᵏ·(1−p)ⁿ⁻ᵏ","Cₙᵏ·p^(n−k)·(1−p)ᵏ","pᵏ·(1−p)ⁿ⁻ᵏ"],
+ why:"La loi binomiale modélise le nombre de succès dans n épreuves de Bernoulli indépendantes, chacune de probabilité p. Cₙᵏ est le nombre de façons de choisir k succès parmi n essais ; pᵏ est la probabilité de k succès ; (1−p)ⁿ⁻ᵏ est la probabilité de n−k échecs. Dans les examens nationaux PC, cette loi apparaît dans des contextes de contrôle qualité, médecine, jeux de hasard.",
+ formula:"X~B(n,p) : P(X=k)=Cₙᵏ pᵏ(1-p)ⁿ⁻ᵏ\nE(X)=np  ;  V(X)=np(1-p)"},
+
+{cat:"Probabilités",years:"2008–2025",
+ f:"Probabilité conditionnelle P(A|B) = ?\n(Lire : probabilité de A sachant B)",
+ ans:"P(A∩B) / P(B)  avec P(B) > 0",
+ wrong:["P(B∩A)/P(A)","P(A)·P(B)","P(A)/P(B)"],
+ why:"P(A|B) est la probabilité de A dans l'univers restreint à B. On divise la probabilité de l'intersection par la probabilité de B. Attention : P(A|B) ≠ P(B|A) en général (erreur classique !). La formule de Bayes inverse : P(B|A) = P(A|B)·P(B)/P(A). Dans les examens nationaux, les arbres de probabilité aident à visualiser P(A∩B).",
+ formula:"P(A|B) = P(A∩B)/P(B)  [P(B)>0]\nP(A∩B) = P(B)·P(A|B) = P(A)·P(B|A)"},
+
+{cat:"Probabilités",years:"2008–2025",
+ f:"Loi des probabilités totales :\nsi {B₁,…,Bₙ} est une partition de Ω,\nP(A) = ?",
+ ans:"Σ P(Bᵢ) · P(A|Bᵢ)  pour i=1 à n",
+ wrong:["Σ P(A∩Bᵢ)/n","P(A)·Σ P(Bᵢ)","max P(A|Bᵢ)"],
+ why:"La loi des probabilités totales décompose P(A) en utilisant une partition de l'univers. A = (A∩B₁)∪(A∩B₂)∪… (union disjointe), donc P(A) = ΣP(A∩Bᵢ) = ΣP(Bᵢ)·P(A|Bᵢ). Dans les examens nationaux PC, on l'utilise avec un arbre de probabilité (souvent deux étapes : B₁ et B₂ = B̄₁), pour calculer la probabilité d'un événement final.",
+ formula:"P(A) = Σᵢ P(Bᵢ)·P(A|Bᵢ)\n(partition {B₁,…,Bₙ} de Ω)\nSouvent 2 branches : P(A)=P(B)P(A|B)+P(B̄)P(A|B̄)"},
+
+{cat:"Probabilités",years:"2010,2012,2014,2016,2018,2020,2022,2024",
+ f:"Espérance E(X) et variance V(X) de X~B(n,p) :",
+ ans:"E(X) = np  et  V(X) = np(1−p)",
+ wrong:["E(X)=np, V(X)=np²","E(X)=n/p, V(X)=np","E(X)=p, V(X)=np"],
+ why:"Pour la loi binomiale B(n,p) : E(X)=np (nombre moyen de succès), V(X)=np(1−p)=npq, σ(X)=√(npq). Ces formules sont à mémoriser absolument pour les examens nationaux. Interprétation : si on lance 100 fois une pièce (p=0.5), on s'attend en moyenne à 50 piles, avec un écart-type de √25=5.",
+ formula:"X~B(n,p) : E(X)=np , V(X)=npq (q=1-p)\nσ(X)=√(npq)"},
+
+{cat:"Probabilités",years:"2008–2025",
+ f:"Coefficient binomial Cₙᵏ = ?",
+ ans:"n! / (k! · (n−k)!)",
+ wrong:["n!/(k!)","n·k!","n!·k!"],
+ why:"Cₙᵏ (lire 'k parmi n') est le nombre de façons de choisir k éléments parmi n sans ordre. Formule : n!/(k!(n−k)!). Propriétés importantes : Cₙ⁰=Cₙⁿ=1 ; Cₙᵏ=Cₙⁿ⁻ᵏ (symétrie) ; Cₙᵏ + Cₙᵏ⁺¹ = Cₙ₊₁ᵏ⁺¹ (triangle de Pascal). Dans les examens nationaux PC, Cₙᵏ apparaît dans les probabilités combinatoires (tirage sans remise) et dans la loi binomiale.",
+ formula:"Cₙᵏ = n!/[k!(n-k)!]\nCₙ⁰=1, Cₙ¹=n, Cₙ²=n(n-1)/2\nCₙᵏ = Cₙⁿ⁻ᵏ  (symétrie)"},
+
+// ══════════════════════════════════════════════
+//  10. GÉOMÉTRIE DANS L'ESPACE
+//  Présente dans la plupart des examens PC
+// ══════════════════════════════════════════════
+{cat:"Géométrie",years:"2008–2025",
+ f:"Produit scalaire de u⃗(x₁,y₁,z₁) et v⃗(x₂,y₂,z₂) :",
+ ans:"u⃗·v⃗ = x₁x₂ + y₁y₂ + z₁z₂",
+ wrong:["x₁y₂ − x₂y₁","x₁x₂·y₁y₂·z₁z₂","(x₁+x₂)(y₁+y₂)(z₁+z₂)"],
+ why:"Le produit scalaire en coordonnées est la somme des produits des composantes correspondantes. Propriétés : u⃗·v⃗ = |u⃗||v⃗|cosθ (où θ est l'angle entre les vecteurs) ; u⃗·v⃗=0 ⟺ u⃗⊥v⃗ ; u⃗·u⃗=|u⃗|². Dans les examens nationaux PC, le produit scalaire sert à vérifier la perpendicularité, calculer des angles, et trouver l'équation d'un plan.",
+ formula:"u⃗·v⃗ = x₁x₂+y₁y₂+z₁z₂\n= |u⃗||v⃗|cosθ\nu⃗·v⃗=0 ⟺ u⃗⊥v⃗"},
+
+{cat:"Géométrie",years:"2008–2025",
+ f:"Équation d'un plan de vecteur normal n⃗(a,b,c)\npassant par A(x₀,y₀,z₀) :",
+ ans:"a(x−x₀) + b(y−y₀) + c(z−z₀) = 0",
+ wrong:["ax+by+cz = x₀+y₀+z₀","a(x+x₀)+b(y+y₀) = 0","ax+by+cz = 0"],
+ why:"Un plan est déterminé par un point et un vecteur normal. La condition est que n⃗·AM⃗=0 pour tout M du plan, soit a(x−x₀)+b(y−y₀)+c(z−z₀)=0. On peut écrire ax+by+cz=ax₀+by₀+cz₀=d. Le vecteur normal est n⃗=(a,b,c). Dans les examens nationaux PC, on demande souvent de trouver l'équation d'un plan passant par 3 points ou perpendiculaire à une droite.",
+ formula:"Plan normal n⃗=(a,b,c) passant par A :\na(x−x₀)+b(y−y₀)+c(z−z₀)=0\nou ax+by+cz=d avec d=ax₀+by₀+cz₀"},
+
+{cat:"Géométrie",years:"2009,2011,2014,2016,2018,2020,2022,2024",
+ f:"Distance d'un point M(x₀,y₀,z₀) au plan\n(P) : ax+by+cz+d=0 :",
+ ans:"dist = |ax₀+by₀+cz₀+d| / √(a²+b²+c²)",
+ wrong:["dist = |ax₀+by₀+cz₀|","dist = |a+b+c+d|/|x₀+y₀+z₀|","dist = √(ax₀²+by₀²+cz₀²)"],
+ why:"La distance d'un point à un plan est la longueur du segment perpendiculaire du point au plan. La formule est |ax₀+by₀+cz₀+d|/√(a²+b²+c²). Le dénominateur √(a²+b²+c²) est la norme du vecteur normal. Dans les examens nationaux PC, cette formule est souvent utilisée pour trouver la distance d'un sommet à une face dans un problème de géométrie 3D.",
+ formula:"d(M,P) = |ax₀+by₀+cz₀+d| / √(a²+b²+c²)\navec P: ax+by+cz+d=0"},
+
+// ══════════════════════════════════════════════
+//  11. ÉTUDE DE FONCTIONS (Problème principal)
+//  Méthodologie complète — chaque examen
+// ══════════════════════════════════════════════
+{cat:"Étude de fonctions",years:"2008–2025",
+ f:"Méthode pour trouver les asymptotes d'une fonction f :\nAsymptote verticale x=a ?",
+ ans:"lim f(x) = ±∞  quand x→a (au moins d'un côté)",
+ wrong:["f(a) = 0","f'(a) = 0","lim f(x) = a"],
+ why:"Une droite x=a est asymptote verticale si f(x)→±∞ quand x→a⁺ ou x→a⁻. Cela arrive souvent aux points où f n'est pas définie (dénominateur nul, ln(0)). En 2BAC PC, les asymptotes verticales proviennent souvent de ln ou de fractions. À ne pas confondre avec les points de discontinuité prolongeables (limites finies).",
+ formula:"AV x=a : lim f(x)=±∞ (x→a)\nAH y=b : lim f(x)=b (x→±∞)\nAO y=mx+p : m=lim f/x, p=lim(f-mx)"},
+
+{cat:"Étude de fonctions",years:"2008–2025",
+ f:"Dans un tableau de variations, un extremum local en x=c\nexiste si et seulement si…",
+ ans:"f'(c) = 0 ET f' change de signe en c",
+ wrong:["f'(c) = 0 uniquement","f''(c) ≠ 0","f(c) = 0"],
+ why:"f'(c)=0 est nécessaire mais pas suffisant pour un extremum. Il faut que f' CHANGE de signe en c. Si f'>0 puis f'<0 : maximum local. Si f'<0 puis f'>0 : minimum local. Si f' ne change pas de signe : point d'inflexion à tangente horizontale. Dans les examens nationaux, beaucoup d'erreurs viennent de l'oubli de la condition de changement de signe.",
+ formula:"Max local en c : f'(c)=0, f'>0 avant, f'<0 après\nMin local en c : f'(c)=0, f'<0 avant, f'>0 après\nPas d'extremum si f' garde le même signe"},
+
+{cat:"Étude de fonctions",years:"2008–2025",
+ f:"Représentation graphique : une courbe (C) admet-elle une\nsymétrie centrale par rapport à un point I(a,b) ?",
+ ans:"Oui si et seulement si f(2a−x)+f(x) = 2b pour tout x du domaine",
+ wrong:["Si f(−x) = f(x)","Si f est paire","Si f'(a) = 0"],
+ why:"La symétrie centrale par rapport à I(a,b) : M et M' sont symétriques par rapport à I signifie que I est le milieu de [MM']. Pour la courbe, cela se traduit par : pour tout x, le point (x, f(x)) et le point symétrique (2a−x, 2b−f(x)) sont sur la courbe. Donc f(2a−x) = 2b−f(x). Si a=0 et b=0 (symétrie par rapport à l'origine), on obtient f(−x) = −f(x) (fonction impaire).",
+ formula:"Sym. centrale I(a,b) ⟺ f(2a−x)+f(x)=2b\nSym. O(0,0) : f impaire ⟺ f(−x)=−f(x)\nAxe symétrie x=a : f(2a−x)=f(x)"},
+
+// ══════════════════════════════════════════════
+//  12. DÉNOMBREMENT
+//  Fréquent dans les exercices de probabilités
+// ══════════════════════════════════════════════
+{cat:"Dénombrement",years:"2008–2025",
+ f:"Nombre d'arrangements de p éléments\nparmi n éléments distincts (ordre important) :",
+ ans:"Aₙᵖ = n!/(n−p)! = n(n−1)…(n−p+1)",
+ wrong:["Cₙᵖ = n!/[p!(n-p)!]","n!","p!"],
+ why:"Un arrangement est une sélection ordonnée. Pour le premier élément : n choix ; le deuxième : n−1 choix ; … ; le p-ième : n−p+1 choix. Total : n(n−1)…(n−p+1) = n!/(n−p)!. Différence clé avec Cₙᵖ : dans un arrangement, l'ORDRE compte (ABC≠BAC) ; dans une combinaison, l'ordre ne compte pas (ABC=BAC). Aₙᵖ = p! × Cₙᵖ.",
+ formula:"Aₙᵖ = n!/(n−p)! (arrangem., ordre important)\nCₙᵖ = n!/[p!(n−p)!] (combinais., sans ordre)\nAₙᵖ = p! × Cₙᵖ"},
+
+{cat:"Dénombrement",years:"2010,2012,2014,2016,2018,2020,2022,2024",
+ f:"Tirage sans remise de k boules dans une urne\nde n boules : nombre de façons ?",
+ ans:"Cₙᵏ = n!/[k!(n−k)!]  (si l'ordre n'importe pas)",
+ wrong:["nᵏ","Aₙᵏ = n!/(n−k)!","k!·Cₙᵏ"],
+ why:"Un tirage 'simultané' ou 'sans remise sans ordre' revient à choisir k éléments parmi n sans tenir compte de l'ordre : Cₙᵏ façons. Si l'ordre compte (ex : on note qui est tiré en 1er, 2ème, etc.), c'est Aₙᵏ. Dans les exercices de probabilités des examens nationaux PC, on calcule des probabilités en dénombrant les cas favorables et le cardinal de Ω = Cₙᵏ pour un tirage simultané.",
+ formula:"Tirage simultan. k parmi n : |Ω|=Cₙᵏ\nP(événement A) = |A| / Cₙᵏ\n|A| = nb cas favorables"},
+
+// ══════════════════════════════════════════════
+//  13. PROPRIÉTÉS TECHNIQUES RÉCURRENTES
+//  Apparaissant dans les corrections de tous les examens
+// ══════════════════════════════════════════════
+{cat:"Technique",years:"2008–2025",
+ f:"Inégalité classique des examens nationaux :\nPour x > −1, x ≠ 0 :\nln(1+x) est-il inférieur ou supérieur à x ?",
+ ans:"ln(1+x) < x  pour tout x > −1, x ≠ 0",
+ wrong:["ln(1+x) > x","ln(1+x) = x","Dépend du signe de x"],
+ why:"On pose g(x) = x − ln(1+x). g(0)=0, g'(x)=1−1/(1+x)=x/(1+x). Pour x>0 : g'>0, donc g croissant, g(x)>g(0)=0, donc x>ln(1+x). Pour −1<x<0 : g'<0, donc g décroissant, g(x)>g(0)=0, donc x>ln(1+x) encore. Donc ln(1+x) < x pour x≠0, avec égalité en 0. Utilisée dans les examens pour encadrer des suites et prouver des inégalités.",
+ formula:"∀x > −1, x ≠ 0 : ln(1+x) < x\nÉgalité seulement en x=0\nCorollaire : ∀t>0 : ln t ≤ t−1"},
+
+{cat:"Technique",years:"2008–2025",
+ f:"Méthode 'tangente' : Pour montrer que\nf(x) ≥ ax+b pour tout x, on montre que…",
+ ans:"g(x) = f(x)−(ax+b) ≥ 0, en trouvant le minimum de g",
+ wrong:["f'(x) ≥ a","f(0) ≥ b","f est convexe"],
+ why:"Pour montrer une inégalité du type f(x)≥g(x), on pose h=f−g et on montre h≥0. Méthode : calculer h', trouver le minimum de h, vérifier que ce minimum est ≥0. Si h est convexe avec un unique minimum en x₀ et h(x₀)≥0, alors h(x)≥0 partout. Dans les examens nationaux, cette méthode est utilisée pour prouver des inégalités comme eˣ≥1+x ou ln(x)≤x−1.",
+ formula:"f(x)≥g(x) ⟺ h(x)=f(x)-g(x)≥0\nMéthode : min(h)≥0\nEx : eˣ≥1+x ⟺ eˣ−1−x≥0 (min=0 en x=0)"},
+
+{cat:"Technique",years:"2008–2025",
+ f:"Encadrement d'une intégrale :\nSi m ≤ f(x) ≤ M sur [a,b], alors…",
+ ans:"m(b−a) ≤ ∫ₐᵇ f(x)dx ≤ M(b−a)",
+ wrong:["∫ₐᵇ f(x)dx = (m+M)/2·(b−a)","∫ₐᵇ f(x)dx ≤ m(b−a)","m·M ≤ ∫ₐᵇ f(x)dx"],
+ why:"Si f est bornée entre m et M sur [a,b], alors l'intégrale est encadrée par m(b−a) et M(b−a). C'est la propriété de linéarité et de monotonie de l'intégrale. Dans les examens nationaux PC, cette propriété est utilisée pour encadrer des intégrales qu'on ne sait pas calculer exactement, ou pour prouver des inégalités entre intégrales.",
+ formula:"m≤f≤M sur [a,b] ⟹\nm(b-a) ≤ ∫ₐᵇf(x)dx ≤ M(b-a)"},
+
+{cat:"Technique",years:"2008,2010,2012,2015,2017,2019,2021,2023,2025",
+ f:"Prolongement par continuité d'une fonction f en x=a\n(où f n'est pas définie) :\nOn peut prolonger si…",
+ ans:"La limite de f(x) quand x→a existe et est finie (= ℓ)",
+ wrong:["f(a) = 0","f'(a) existe","La limite est infinie"],
+ why:"Si f n'est pas définie en a mais que lim(x→a) f(x) = ℓ (finie), on peut prolonger f par continuité en posant f̃(a) = ℓ. La fonction prolongée f̃ est alors continue en a. Exemples classiques dans les examens nationaux PC : f(x)=x·ln(x) en x=0 (limite=0, prolongement par f̃(0)=0) ; f(x)=(eˣ−1)/x en x=0 (limite=1).",
+ formula:"Prolongement par continuité en a :\nlim(x→a) f(x) = ℓ (finie) ⟹ f̃(a)=ℓ\nf̃ continue en a"},
+
+{cat:"Technique",years:"2008–2025",
+ f:"Méthode pour résoudre f(x) = k graphiquement :\non cherche les intersections de…",
+ ans:"La courbe (Cₓ) avec la droite y = k",
+ wrong:["La dérivée f' avec l'axe Ox","La courbe avec l'axe Oy","Les tangentes avec la droite"],
+ why:"Résoudre f(x)=k graphiquement revient à trouver les points de la courbe de f ayant l'ordonnée k, c'est-à-dire les intersections de (Cₓ) avec la droite horizontale y=k. Le nombre de solutions est le nombre d'intersections. Dans les examens nationaux PC, après avoir tracé (ou décrit) la courbe, on utilise cette méthode pour déterminer le nombre de solutions d'une équation ou pour trouver des valeurs approchées.",
+ formula:"f(x)=k ⟺ (x,k) ∈ (Cₓ)\n⟺ intersections de (Cₓ) avec y=k\nNb solutions = nb intersections"},
+
+// ══════════════════════════════════════════════
+//  14. SUJETS SPÉCIFIQUES AUX EXAMENS RÉCENTS (2018-2025)
+// ══════════════════════════════════════════════
+{cat:"Examens récents",years:"2018,2019,2020,2021,2022,2023,2024,2025",
+ f:"Suite définie par uₙ₊₁ = f(uₙ).\nSi f est croissante et u₁ > u₀, alors la suite est…",
+ ans:"Croissante  (et si f est décroissante, la suite alterne)",
+ wrong:["Décroissante","Constante","Divergente"],
+ why:"Si f est croissante sur l'intervalle des valeurs de uₙ, et si u₁=f(u₀)>u₀ (la suite 'monte' au début), alors par récurrence : uₙ₊₁=f(uₙ)>f(uₙ₋₁)=uₙ (f croissante préserve l'inégalité). Donc la suite reste croissante. Si f est décroissante, les inégalités s'inversent à chaque étape : la suite alterne entre valeurs >'tendance' et <'tendance'.",
+ formula:"f croissante, u₁>u₀ ⟹ (uₙ) croissante\nf décroissante ⟹ (uₙ) alternante\nDans les 2 cas : (uₙ) bornée+monotone ⟹ converge"},
+
+{cat:"Examens récents",years:"2019,2020,2021,2022,2023,2024,2025",
+ f:"Variable aléatoire X de loi binomiale B(n,p).\nP(X ≥ 1) = ?",
+ ans:"1 − P(X=0) = 1 − (1−p)ⁿ",
+ wrong:["np","1−p","n·p·(1−p)ⁿ⁻¹"],
+ why:"P(X≥1) = 1 − P(X=0). P(X=0) = Cₙ⁰·p⁰·(1−p)ⁿ = (1−p)ⁿ. Donc P(X≥1) = 1−(1−p)ⁿ. C'est la méthode du complément, très efficace quand on cherche 'au moins un' succès. Dans les examens nationaux PC, cette formule apparaît dans des problèmes du type 'quelle est la probabilité d'avoir au moins un produit défectueux dans un lot de n produits'.",
+ formula:"P(X≥1) = 1−P(X=0) = 1−(1-p)ⁿ\n(complément) ; utilisée pour 'au moins un'"},
+
+{cat:"Examens récents",years:"2020,2021,2022,2023,2024,2025",
+ f:"Formule de Bayes :\nP(Bⱼ|A) = ?",
+ ans:"P(Bⱼ)·P(A|Bⱼ) / Σᵢ P(Bᵢ)·P(A|Bᵢ)",
+ wrong:["P(A|Bⱼ)·P(Bⱼ)","P(A)·P(Bⱼ|A)","P(A∩Bⱼ)/P(Bⱼ)"],
+ why:"La formule de Bayes permet de 'remonter' les probabilités : sachant que A s'est réalisé, quelle est la probabilité que c'était à cause de Bⱼ ? P(Bⱼ|A) = P(Bⱼ)·P(A|Bⱼ)/P(A), et P(A) est calculé par la loi des probabilités totales. Dans les examens nationaux PC récents, Bayes apparaît dans des contextes médicaux (test de dépistage), industriels (contrôle qualité).",
+ formula:"P(Bⱼ|A) = P(Bⱼ)P(A|Bⱼ) / [ΣP(Bᵢ)P(A|Bᵢ)]\n= P(A∩Bⱼ) / P(A)  (formule de Bayes)"},
+
+{cat:"Examens récents",years:"2018,2019,2020,2021,2022,2023,2024,2025",
+ f:"Méthode pour prouver que lim uₙ = ℓ\nquand on sait que (uₙ) converge :\non résout l'équation…",
+ ans:"ℓ = f(ℓ)  (équation du point fixe, si uₙ₊₁=f(uₙ))",
+ wrong:["f(ℓ) = 0","ℓ = lim f(x) en 0","f'(ℓ) = 1"],
+ why:"Si uₙ₊₁=f(uₙ) et uₙ→ℓ, par continuité de f : lim uₙ₊₁ = f(lim uₙ), soit ℓ=f(ℓ). On résout donc f(x)=x pour trouver les candidats à la limite. Si plusieurs solutions (ex: ℓ₁ et ℓ₂), on utilise la bornitude (ex: si uₙ∈[a,b] pour tout n, et ℓ₁∈[a,b] mais ℓ₂∉[a,b], alors ℓ=ℓ₁). Méthode systématique dans les examens nationaux depuis 2018.",
+ formula:"uₙ→ℓ et uₙ₊₁=f(uₙ) avec f continue\n⟹ ℓ=f(ℓ) (point fixe)\nRésoudre f(x)=x, choisir selon le contexte"},
+
+]; // END BANK
+
+// ═══════════════════════════════════════════
+const CATS = ["Tout",...new Set(BANK.map(q=>q.cat))];
+let deck=[],idx=0,correct=0,wrong=0,wrongCards=[],answered=false,activeCat="Tout";
+
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+// Build tabs
+(()=>{
+  const el=document.getElementById('chapters');
+  CATS.forEach(c=>{
+    const b=document.createElement('button');
+    const cnt=c==='Tout'?BANK.length:BANK.filter(q=>q.cat===c).length;
+    b.className='ctab'+(c==='Tout'?' on all':'');
+    b.textContent=c+' ('+cnt+')';
+    b.onclick=()=>{
+      activeCat=c;
+      document.querySelectorAll('.ctab').forEach(x=>x.classList.remove('on','all'));
+      b.classList.add('on');
+      if(c==='Tout')b.classList.add('all');
+      startQuiz();
+    };
+    el.appendChild(b);
+  });
+})();
+function buildDeck(cat){
+  const base=cat==='Tout'?BANK:BANK.filter(q=>q.cat===cat);
+  return shuffle([...base]);
+}
+
+function startQuiz(){
+  deck=buildDeck(activeCat);idx=0;correct=0;wrong=0;wrongCards=[];
+  updateScore();
+  document.getElementById('doneScreen').classList.remove('show');
+  document.getElementById('qcard').style.display='block';
+  document.getElementById('nextBtn').classList.remove('show');
+  showQ();
+}
+
+function showQ(){
+  if(idx>=deck.length){showDone();return;}
+  answered=false;
+  const q=deck[idx];
+  document.getElementById('qnum').textContent=`Q ${idx+1} / ${deck.length}`;
+  document.getElementById('qyear').textContent=q.years;
+  document.getElementById('qcat').textContent=q.cat;
+  document.getElementById('qformula').textContent=q.f;
+  document.getElementById('explain').classList.remove('show');
+  document.getElementById('nextBtn').classList.remove('show');
+
+  const inp=document.getElementById('typeIn');
+  inp.value=''; inp.className='type-in'; inp.disabled=false;
+  document.getElementById('checkBtn').disabled=false;
+
+  const choices=shuffle([q.ans,...q.wrong.slice(0,3)]);
+  const keys=['A','B','C','D'];
+  const optsEl=document.getElementById('opts');
+  optsEl.innerHTML='';
+  choices.forEach((txt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt';
+    btn.innerHTML=`<span class="opt-k">${keys[i]}</span><span>${txt}</span>`;
+    btn.onclick=()=>pickOpt(btn,txt,q);
+    optsEl.appendChild(btn);
+  });
+
+  updateProgress();
+  const card=document.getElementById('qcard');
+  card.style.animation='none'; void card.offsetHeight;
+  card.style.animation='cardIn .4s cubic-bezier(.22,1,.36,1) both';
+}
+
+function checkTyped(){
+  if(answered)return;
+  const val=document.getElementById('typeIn').value.trim().toLowerCase();
+  if(!val)return;
+  const q=deck[idx];
+  const ansWords=q.ans.toLowerCase().split(/\s+/).filter(w=>w.length>2);
+  const matched=val.split(/\s+/).filter(w=>ansWords.some(a=>a.includes(w)||w.includes(a)));
+  const isRight=matched.length>=Math.max(1,Math.floor(ansWords.length*0.4));
+  document.getElementById('typeIn').className='type-in '+(isRight?'ok':'bad');
+  document.getElementById('typeIn').disabled=true;
+  document.getElementById('checkBtn').disabled=true;
+  reveal(q,isRight);
+}
+
+function pickOpt(btn,chosen,q){
+  if(answered)return;
+  const isRight=chosen===q.ans;
+  document.querySelectorAll('.opt').forEach(o=>{
+    const txt=o.querySelector('span:last-child').textContent;
+    if(txt===q.ans)o.classList.add('opt-ok');
+    else if(o===btn&&!isRight)o.classList.add('opt-bad');
+    else o.classList.add('opt-dim');
+    o.disabled=true;
+  });
+  reveal(q,isRight);
+}
+
+function reveal(q,isRight){
+  if(answered)return; answered=true;
+  if(isRight){correct++;}else{wrong++;wrongCards.push(q);}
+  updateScore();
+
+  const vEl=document.getElementById('verdict');
+  vEl.className='explain-verdict '+(isRight?'ok':'bad');
+  vEl.textContent=isRight?'✓ Correct ! Bravo.':'✗ Incorrect. Voici pourquoi :';
+  document.getElementById('why').textContent=q.why;
+  document.getElementById('formula').textContent=q.formula||'';
+  document.getElementById('explain').classList.add('show');
+  document.getElementById('nextBtn').classList.add('show');
+}
+
+function nextQ(){idx++;showQ();}
+
+function updateScore(){
+  document.getElementById('sc').textContent=correct;
+  document.getElementById('sw').textContent=wrong;
+  const t=correct+wrong;
+  document.getElementById('sp').textContent=t?Math.round(correct/t*100):'—';
+}
+
+function updateProgress(){
+  document.getElementById('progFill').style.width=deck.length?(idx/deck.length*100)+'%':'0%';
+  document.getElementById('progTxt').textContent=`${idx+1} / ${deck.length}`;
+}
+
+function showDone(){
+  document.getElementById('qcard').style.display='none';
+  document.getElementById('nextBtn').classList.remove('show');
+  document.getElementById('doneScreen').classList.add('show');
+  const t=correct+wrong, pct=t?Math.round(correct/t*100):0;
+  let m='😬',ti='À réviser…';
+  if(pct===100){m='🏆';ti='Parfait !';}
+  else if(pct>=85){m='🔥';ti='Excellent !';}
+  else if(pct>=70){m='💪';ti='Très bien !';}
+  else if(pct>=50){m='📚';ti='Continue !';}
+  document.getElementById('dMedal').textContent=m;
+  document.getElementById('dTitle').textContent=ti;
+  document.getElementById('dSub').textContent=`${correct}/${t} correctes · ${pct}% · Examen National 2BAC PC`;
+  setTimeout(()=>{document.getElementById('dBar').style.width=pct+'%';},80);
+}
+
+function restart(){
+  document.getElementById('doneScreen').classList.remove('show');
+  document.getElementById('qcard').style.display='block';
+  startQuiz();
+}
+function reviewWrong(){
+  if(!wrongCards.length){restart();return;}
+  deck=shuffle([...wrongCards]);idx=0;correct=0;wrong=0;wrongCards=[];
+  updateScore();
+  document.getElementById('doneScreen').classList.remove('show');
+  document.getElementById('qcard').style.display='block';
+  document.getElementById('nextBtn').classList.remove('show');
+  showQ();
+}
+
+document.getElementById('typeIn').addEventListener('keydown',e=>{
+  if(e.key==='Enter')checkTyped();
+});
+
+startQuiz();
+</script>
+</body>
+</html>
